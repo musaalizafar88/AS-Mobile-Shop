@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AS Admin | Control</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="main-view" class="w-full min-h-screen relative overflow-x-hidden"></div>
+
+<!-- Settings Main Page (New) -->
+<div id="sub-main-settings" class="sub-page">
+    <div class="sub-header flex items-center gap-4 mb-6 border-b border-slate-700 pb-4">
+        <button onclick="closeSubPage()" class="btn-close-styled">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+            <span>Back</span>
+        </button>
+        <h2 class="text-2xl font-black tracking-tight">All Settings</h2>
+    </div>
+    <div class="bg-white/5 p-6 rounded-3xl shadow-sm border border-slate-700 min-h-[400px]">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <!-- New Options moved from Tab -->
+            <div onclick="switchTab('ord'); closeSubPage();" class="setting-card-btn">
+                <div id="st-ord-badge" class="tab-badge" style="display:none; right: 20px; top: 10px;">0</div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+                <span>Orders</span>
+            </div>
+            <div onclick="switchTab('req'); closeSubPage();" class="setting-card-btn">
+                <div id="st-req-badge" class="tab-badge" style="display:none; right: 20px; top: 10px;">0</div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                <span>Users</span>
+            </div>
+            <div onclick="switchTab('msg'); closeSubPage();" class="setting-card-btn">
+                <div id="st-msg-badge" class="tab-badge" style="display:none; right: 20px; top: 10px;">0</div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+                <span>Chats</span>
+            </div>
+            
+            <!-- Existing Options -->
+            <div onclick="openSubPage('add-prod')" class="setting-card-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                <span>Add Product</span>
+            </div>
+            <div onclick="openSubPage('report')" class="setting-card-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                <span>Order Report</span>
+            </div>
+            <div onclick="openSubPage('stock')" class="setting-card-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
+                <span>Stock Report</span>
+            </div>
+            <div onclick="openSubPage('saved-bills')" class="setting-card-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                <span>Saved Bills</span>
+            </div>
+            <div onclick="openSubPage('cats')" class="setting-card-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" /></svg>
+                <span>Categories</span>
+            </div>
+            <div onclick="openSubPage('brands')" class="setting-card-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                <span>Brands</span>
+            </div>
+            <div onclick="openSubPage('icons')" class="setting-card-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                <span>Manage Icons</span>
+            </div>
+            <div onclick="openSubPage('security')" class="setting-card-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                <span>Security</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Print Area (Hidden normally) -->
+<div id="print-area" class="hidden bg-white p-4 text-center font-mono"></div>
+
+<!-- Error Box -->
+<div id="error-modal" class="modal-overlay">
+<div class="modal-box text-center">
+<div class="w-16 h-16 bg-red-900/50 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-700">
+<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+</div>
+<h3 class="text-xl font-black text-white mb-2">Notice</h3>
+<p id="error-text" class="text-sm text-slate-400 mb-6">Action status</p>
+<button onclick="document.getElementById('error-modal').style.display='none'" class="btn-main py-3 text-sm">OKAY</button>
+</div>
+</div>
+
+<!-- Edit Product Page (Was Modal) -->
+<div id="edit-modal" class="modal-overlay">
+<div class="modal-box">
+<div class="flex items-center gap-4 mb-6 border-b border-slate-700 pb-4">
+    <button onclick="closeModal('edit-modal')" class="btn-close-styled">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        <span>Close</span>
+    </button>
+    <div class="flex items-center gap-2 ml-auto">
+        <button onclick="navEdit(-1)" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center hover:bg-indigo-600 transition text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        <button onclick="navEdit(1)" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center hover:bg-indigo-600 transition text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+        </button>
+    </div>
+</div>
+
+<!-- NEW DECENT SEARCH FEATURE IN EDIT MODAL -->
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">Switch to another item</label>
+
+<div class="relative mb-6 bg-white/5 p-1 rounded-xl border border-slate-700 shadow-sm flex items-center focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500 transition">
+<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-3 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+<input id="edit-search-bar" type="text" placeholder="Search to edit..." onkeyup="searchEditItems()" class="w-full bg-transparent p-3 text-sm font-bold outline-none placeholder-slate-500 text-white">
+<div id="edit-search-res" class="absolute top-full left-0 w-full bg-slate-800 shadow-2xl rounded-xl max-h-48 overflow-y-auto z-50 hidden border border-slate-700 mt-2"></div>
+</div>
+
+<input type="hidden" id="edit-id">
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Name</label>
+        <input id="edit-name" type="text" class="inp">
+
+        <div class="flex gap-3">
+        <div class="flex-1">
+        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Category</label>
+        <select id="edit-cat" class="inp"></select>
+        </div>
+        <div class="flex-1">
+        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Brand</label>
+        <select id="edit-brand" class="inp"></select>
+        </div>
+        </div>
+
+        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Icon Type</label>
+        <select id="edit-icon" class="inp" onchange="previewIcon('edit-icon', 'edit-icon-preview')"></select>
+        <div id="edit-icon-preview" class="w-full h-16 flex items-center justify-center bg-white/5 mb-4 rounded-xl border border-dashed border-slate-700"></div>
+    </div>
+    
+    <div>
+        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Description</label>
+        <input id="edit-desc" type="text" class="inp">
+
+        <div class="flex gap-3">
+        <div class="flex-1">
+        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Buy Price</label>
+        <input id="edit-buy" type="number" class="inp" oninput="calcEditProfit()">
+        </div>
+        <div class="flex-1">
+        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Sell Price</label>
+        <input id="edit-price" type="number" class="inp" oninput="calcEditProfit()">
+        </div>
+        </div>
+        <p class="text-xs font-bold text-slate-500 text-right mb-4">Profit: <span id="edit-profit" class="text-white">0</span></p>
+
+        <div class="flex gap-3">
+        <div class="flex-1">
+        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Stock Qty</label>
+        <input id="edit-qty" type="number" class="inp">
+        </div>
+        <div class="flex-1">
+        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Status</label>
+        <select id="edit-status" class="inp">
+        <option value="available">Available</option>
+        <option value="sold_out">Sold Out</option>
+        </select>
+        </div>
+        </div>
+    </div>
+</div>
+
+<div class="flex gap-3 mt-6 border-t border-slate-700 pt-6">
+<button onclick="saveEdit()" class="w-full bg-gradient-to-r from-slate-700 to-slate-900 text-white py-4 rounded-xl text-lg font-bold shadow-lg hover:shadow-xl transition transform active:scale-95 border border-slate-600">SAVE ALL CHANGES</button>
+</div>
+</div>
+</div>
+
+<!-- Edit User Page (Was Modal) -->
+<div id="user-modal" class="modal-overlay">
+<div class="modal-box">
+<div class="flex items-center gap-4 mb-6 border-b border-slate-700 pb-4">
+    <button onclick="closeModal('user-modal')" class="btn-close-styled">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        <span>Close</span>
+    </button>
+    <h2 class="text-2xl font-black tracking-tight">Edit User</h2>
+</div>
+<input type="hidden" id="user-id">
+<div class="max-w-xl">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Username</label>
+<input id="user-name" type="text" class="inp">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Number</label>
+<input id="user-num" type="number" class="inp">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Password</label>
+<input id="user-pass" type="text" class="inp">
+<div class="flex gap-3 mt-6">
+<button onclick="saveUserEdit()" class="w-full bg-indigo-600 text-white py-3 rounded-xl text-lg font-bold shadow-lg hover:shadow-xl transition transform active:scale-95">SAVE USER INFO</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CUSTOMER KHATA (LEDGER) PAGE -->
+<div id="khata-modal" class="modal-overlay">
+<div class="modal-box flex flex-col p-0">
+    <div class="bg-gradient-to-r from-indigo-700 to-indigo-900 p-6 z-10 relative overflow-hidden shrink-0">
+        <div class="relative z-10 flex items-center gap-4">
+            <button onclick="closeModal('khata-modal')" class="p-2 bg-white/10 rounded-xl hover:bg-white/20 text-white transition backdrop-blur-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+            </button>
+            <div class="ml-2 border-l border-indigo-500 pl-4">
+                <h2 id="khata-name" class="text-2xl font-black text-white tracking-tight leading-none mb-1">Customer Name</h2>
+                <p id="khata-phone" class="text-indigo-200 text-sm font-mono font-bold tracking-wider">0300-0000000</p>
+            </div>
+        </div>
+        <!-- Decorative Circle -->
+        <div class="absolute -right-5 -bottom-10 w-32 h-32 bg-indigo-500/30 rounded-full blur-2xl"></div>
+    </div>
+
+    <div class="p-6 bg-slate-900 flex gap-6 border-b border-slate-700 shrink-0">
+        <div class="flex-1 bg-slate-800 p-4 rounded-xl border border-slate-700 shadow-sm text-center">
+            <p class="text-[10px] text-slate-400 font-bold uppercase">Total Spent</p>
+            <h3 id="khata-total" class="text-2xl font-black text-white">0</h3>
+        </div>
+        <div class="flex-1 bg-slate-800 p-4 rounded-xl border border-slate-700 shadow-sm text-center">
+            <p class="text-[10px] text-slate-400 font-bold uppercase">Profit Earned</p>
+            <h3 id="khata-profit" class="text-2xl font-black text-emerald-400">0</h3>
+        </div>
+         <div class="flex-1 bg-slate-800 p-4 rounded-xl border border-slate-700 shadow-sm text-center">
+            <p class="text-[10px] text-slate-400 font-bold uppercase">Orders</p>
+            <h3 id="khata-count" class="text-2xl font-black text-indigo-400">0</h3>
+        </div>
+    </div>
+
+    <div id="khata-list" class="flex-1 p-6 overflow-y-auto space-y-2 bg-slate-800">
+        <!-- Transactions go here -->
+    </div>
+
+    <div class="p-6 bg-slate-800 border-t border-slate-700 shrink-0">
+        <button onclick="printCustomerLedger()" class="w-full bg-slate-900 border border-slate-700 text-white py-4 rounded-xl font-bold shadow-lg hover:bg-black transition transform active:scale-95 flex items-center justify-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+            PRINT FULL LEDGER BILL
+        </button>
+    </div>
+</div>
+</div>
+
+<!-- Order Bill & Delivery Page -->
+<div id="bill-modal" class="modal-overlay">
+<div class="modal-box">
+<div class="flex items-center gap-4 mb-6 border-b border-slate-700 pb-4">
+    <button onclick="closeModal('bill-modal')" class="btn-close-styled">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        <span>Close</span>
+    </button>
+    <h2 class="text-2xl font-black tracking-tight">Order Action</h2>
+</div>
+<p class="text-xs text-slate-500 mb-6 font-medium uppercase tracking-wide">Process Customer Order</p>
+
+<input type="hidden" id="bill-order-id">
+<div class="max-w-3xl mx-auto">
+<div class="bg-white/5 p-6 rounded-xl mb-5 border border-slate-700">
+<div class="flex justify-between gap-4 mb-4">
+<input type="text" id="bill-cust-name-inp" class="text-lg font-bold text-white bg-transparent outline-none border-b border-dashed border-slate-600 w-[60%] placeholder-slate-500" placeholder="Name">
+<input type="text" id="bill-cust-phone-inp" class="text-lg text-slate-400 bg-transparent outline-none border-b border-dashed border-slate-600 w-35%] text-right font-mono placeholder-slate-500" placeholder="Phone">
+</div>
+<input type="text" id="bill-cust-addr-inp" class="text-sm text-slate-400 mt-2 bg-transparent outline-none border-b border-dashed border-slate-600 w-full placeholder-slate-500" placeholder="Address">
+</div>
+
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Product</label>
+<input id="bill-item-name" type="text" class="inp bg-slate-900 text-white">
+
+<div class="flex gap-6">
+<div class="flex-1">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Qty</label>
+<input id="bill-qty" type="number" class="inp bg-slate-900" oninput="calcOrderTotal()">
+</div>
+<div class="flex-1">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Price (Edit)</label>
+<input id="bill-price" type="number" class="inp border-slate-600 focus:border-indigo-600 font-bold" oninput="calcOrderTotal()">
+</div>
+</div>
+
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1 block">Delivery Charges</label>
+<input id="bill-delivery" type="number" value="0" class="inp border-slate-600 focus:border-indigo-600 font-bold" oninput="calcOrderTotal()">
+
+<div class="flex justify-between items-center border-t border-dashed border-slate-600 pt-6 mt-6">
+<span class="font-bold text-lg text-slate-400 uppercase">Total Payable</span>
+<span id="bill-final-total" class="font-black text-4xl tracking-tight text-white">0</span>
+</div>
+
+<div class="flex gap-4 mt-8">
+<button onclick="deleteOrderFromModal()" class="w-20 bg-red-900/20 border border-red-900/50 text-red-500 rounded-xl flex items-center justify-center hover:bg-red-900/40 transition">
+<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+</button>
+<button onclick="markOrderDoneFromModal()" class="flex-1 bg-green-600 text-white py-4 rounded-xl text-sm font-bold shadow-lg hover:shadow-green-500/30 transition transform active:scale-95">MARK DONE</button>
+<button onclick="printOrderReceipt()" class="flex-1 bg-slate-700 border border-slate-600 text-white py-4 rounded-xl text-sm font-bold shadow-lg hover:bg-slate-600 transition transform active:scale-95">BILL & DELIVER</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Chat Page -->
+<div id="chat-modal" class="modal-overlay">
+<div class="modal-box flex flex-col p-0 overflow-hidden">
+<div class="bg-gradient-to-r from-indigo-600 to-indigo-800 p-5 text-white flex justify-between items-center shadow-md z-10 shrink-0">
+<div class="flex items-center gap-4">
+    <button onclick="closeModal('chat-modal')" class="p-2 bg-white/20 rounded-xl hover:bg-white/30 text-white transition backdrop-blur-md">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+    </button>
+    <div>
+    <h3 id="chat-user-title" class="font-bold text-lg leading-none">Chat</h3>
+    <p class="text-[10px] text-indigo-200 mt-1 font-medium uppercase tracking-wide">Live Conversation</p>
+    </div>
+</div>
+</div>
+<div id="chat-area" class="flex-1 bg-slate-900 p-6 overflow-y-auto flex flex-col gap-2 scroll-smooth"></div>
+<div class="p-6 bg-slate-800 border-t border-slate-700 flex gap-4 items-center shrink-0">
+<input id="chat-input" type="text" placeholder="Type a message..." class="flex-1 bg-slate-900 p-4 rounded-2xl text-sm outline-none border border-slate-700 focus:bg-slate-900 focus:border-indigo-500 transition text-white">
+<input type="hidden" id="chat-target-uid">
+<button onclick="sendAdminMsg()" class="bg-indigo-600 text-white p-4 rounded-2xl hover:bg-indigo-700 transition transform active:scale-95 shadow-lg">
+<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Sub Pages -->
+<div id="sub-stats" class="sub-page">
+    <div class="sub-header flex items-center gap-4 mb-6 border-b border-slate-700 pb-4">
+    <button onclick="closeSubPage()" class="btn-close-styled">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        <span>Back</span>
+    </button>
+    <h2 class="text-2xl font-black tracking-tight">Live Analytics</h2>
+    </div>
+    <div class="bg-white/5 p-6 rounded-3xl shadow-sm border border-slate-700">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-700">
+                <p class="text-[10px] font-bold text-slate-400 uppercase">Total Users</p>
+                <h3 id="stat-total-users" class="text-3xl font-black text-white">0</h3>
+            </div>
+             <div class="bg-emerald-900/20 p-6 rounded-2xl border border-emerald-900/50">
+                <p class="text-[10px] font-bold text-emerald-400 uppercase">Online Now</p>
+                <h3 id="stat-online-users" class="text-3xl font-black text-emerald-400">0</h3>
+            </div>
+            <div class="bg-indigo-900/20 p-6 rounded-2xl border border-indigo-900/50">
+                <p class="text-[10px] font-bold text-indigo-400 uppercase">Total Visits</p>
+                <h3 id="stat-total-visits" class="text-3xl font-black text-indigo-400">0</h3>
+            </div>
+            <div class="bg-orange-900/20 p-6 rounded-2xl border border-orange-900/50">
+                <p class="text-[10px] font-bold text-orange-400 uppercase">Today's Opens</p>
+                <h3 id="stat-today-opens" class="text-3xl font-black text-orange-400">0</h3>
+            </div>
+        </div>
+
+        <h3 class="font-bold text-white mb-3 border-b border-slate-700 pb-2">Active Users</h3>
+        <div id="stat-online-list" class="space-y-2 mb-6 max-h-40 overflow-y-auto">
+            <p class="text-xs text-slate-500">No active users currently.</p>
+        </div>
+
+        <h3 class="font-bold text-white mb-3 border-b border-slate-700 pb-2">Activity Log</h3>
+        <div id="stat-logs" class="space-y-2 max-h-60 overflow-y-auto">
+            <!-- Logs injected here -->
+        </div>
+    </div>
+</div>
+
+<div id="sub-add-prod" class="sub-page">
+<div class="sub-header flex items-center gap-4 mb-6 border-b border-slate-700 pb-4">
+<button onclick="closeSubPage()" class="btn-close-styled">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+    <span>Back</span>
+</button>
+<h2 class="text-2xl font-black tracking-tight">Add Product</h2>
+</div>
+<div class="bg-white/5 p-6 rounded-3xl shadow-sm border border-slate-700 max-w-4xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+        <input id="pName" type="text" placeholder="Product Name" class="inp font-semibold">
+        <!-- Moved Buy/Sell Here -->
+        <div class="flex gap-3">
+            <input id="pBuy" type="number" placeholder="Buy Price" class="inp" oninput="calcAddProfit()">
+            <input id="pPrice" type="number" placeholder="Sell Price" class="inp" oninput="calcAddProfit()">
+        </div>
+        <!-- Moved Quantity Here -->
+        <input id="pQty" type="number" placeholder="Qty" class="inp">
+    </div>
+    <div>
+        <input id="pDesc" type="text" placeholder="Description" class="inp">
+        <!-- Moved Category/Brand Here -->
+        <div class="flex gap-3">
+            <select id="pCat" class="inp flex-1 cursor-pointer"><option>Category</option></select>
+            <select id="pBrand" class="inp flex-1 cursor-pointer"><option>Brand</option></select>
+        </div>
+        
+        <div class="flex justify-between items-center mb-4 px-1">
+        <span class="text-xs text-slate-500 font-bold uppercase">Profit Calc</span>
+        <span id="pProfitVal" class="text-sm font-black text-gray-300">Rs. 0</span>
+        </div>
+        
+        <!-- Moved Icon Select Here -->
+        <div class="flex gap-3">
+             <select id="pIcon" class="inp cursor-pointer flex-[2]" onchange="previewIcon('pIcon', 'add-icon-preview')"></select>
+             <select id="pStat" class="inp cursor-pointer flex-1"><option value="available">Available</option><option value="sold_out">Sold Out</option></select>
+        </div>
+        <div id="add-icon-preview" class="w-full h-16 flex items-center justify-center bg-white/5 mb-4 rounded-xl border border-dashed border-slate-700 transition-all">
+        <span class="text-xs text-slate-500 font-medium">Preview</span>
+        </div>
+    </div>
+</div>
+<button onclick="addProduct()" class="w-full bg-gradient-to-r from-slate-700 to-slate-900 border border-slate-600 text-white font-bold py-4 rounded-xl mt-4 text-sm shadow-xl hover:shadow-2xl transition transform active:scale-95 tracking-wide">ADD PRODUCT</button>
+</div>
+</div>
+
+<div id="sub-report" class="sub-page">
+<div class="sub-header flex items-center gap-4 mb-6 border-b border-slate-700 pb-4">
+<button onclick="closeSubPage()" class="btn-close-styled">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+    <span>Back</span>
+</button>
+<h2 class="text-2xl font-black tracking-tight">Order Report</h2>
+</div>
+<div class="bg-white/5 p-6 rounded-3xl shadow-sm border border-slate-700 max-w-5xl mx-auto">
+<!-- Real Time Stats -->
+<div id="report-stats" class="grid grid-cols-3 gap-6 mb-8">
+<!-- Injected by JS -->
+</div>
+
+<div class="flex justify-between items-center mb-4 mt-6">
+<h3 class="font-bold text-lg">Sales History</h3>
+<div class="flex gap-2 items-center">
+<span class="text-[10px] uppercase font-bold text-slate-500">Filter By Date:</span>
+<input type="date" id="report-date-filter" onchange="loadRealTimeReport()" class="bg-slate-800 text-white border border-slate-600 rounded-lg p-2 text-xs outline-none focus:border-indigo-500">
+</div>
+</div>
+
+<div id="report-list" class="space-y-3">
+<!-- Injected by JS -->
+</div>
+</div>
+</div>
+
+<!-- Saved Bills Page -->
+<div id="sub-saved-bills" class="sub-page">
+<div class="sub-header flex items-center gap-4 mb-6 border-b border-slate-700 pb-4">
+<button onclick="closeSubPage()" class="btn-close-styled">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+    <span>Back</span>
+</button>
+<h2 class="text-2xl font-black tracking-tight">Saved Bills</h2>
+</div>
+<div class="bg-white/5 p-6 rounded-3xl shadow-sm border border-slate-700 max-w-6xl mx-auto">
+<div id="saved-bills-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pb-20">
+<!-- Injected by JS -->
+</div>
+</div>
+</div>
+
+<!-- Stock Report Page -->
+<div id="sub-stock" class="sub-page">
+<div class="sub-header flex items-center gap-4 mb-6 border-b border-slate-700 pb-4">
+<button onclick="closeSubPage()" class="btn-close-styled">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+    <span>Back</span>
+</button>
+<h2 class="text-2xl font-black tracking-tight">Stock Analysis</h2>
+</div>
+<div class="bg-white/5 p-6 rounded-3xl shadow-sm border border-slate-700 max-w-5xl mx-auto">
+    
+<div class="flex justify-between items-center mb-6">
+<p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Inventory Overview</p>
+<select id="stock-cat-filter" onchange="calcStockReport()" class="bg-slate-800 text-white p-2 rounded-lg border border-slate-600 text-xs font-bold outline-none">
+    <option value="">All Categories</option>
+</select>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-gradient-to-br from-violet-600 to-indigo-600 text-white p-6 rounded-2xl shadow-xl">
+<p class="text-[10px] font-bold uppercase opacity-70 mb-1">Total Stock Value</p>
+<h2 id="stk-val" class="text-2xl font-black tracking-tight">Rs. 0</h2>
+</div>
+
+<div class="bg-emerald-600 text-white p-6 rounded-2xl shadow-lg">
+<p class="text-[10px] font-bold uppercase opacity-80 mb-1">Potential Profit</p>
+<h3 id="stk-prof" class="text-2xl font-black">Rs. 0</h3>
+</div>
+
+<div class="bg-slate-700 border border-slate-600 p-6 rounded-2xl">
+<p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Unique Items</p>
+<h3 id="stk-items" class="text-2xl font-black text-white">0</h3>
+</div>
+
+<div class="bg-orange-600/90 text-white p-6 rounded-2xl border border-orange-500">
+<p class="text-[10px] font-bold uppercase opacity-80 mb-1">Total Quantity</p>
+<h3 id="stk-qty-total" class="text-2xl font-black">0</h3>
+</div>
+</div>
+
+<h3 class="font-bold mb-3 mt-8">All Items</h3>
+<div id="stock-list" class="space-y-3">
+<!-- List of all items in stock with values -->
+</div>
+</div>
+</div>
+
+<div id="sub-cats" class="sub-page">
+<div class="sub-header flex items-center gap-4 mb-6 border-b border-slate-700 pb-4">
+<button onclick="closeSubPage()" class="btn-close-styled">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+    <span>Back</span>
+</button>
+<h2 class="text-2xl font-black tracking-tight">Categories</h2>
+</div>
+<div class="bg-white/5 p-6 rounded-3xl shadow-sm border border-slate-700 max-w-3xl mx-auto">
+<div id="set-cat-list" class="flex flex-wrap gap-2 mb-6"></div>
+<div class="flex gap-2">
+<input id="new-cat" type="text" placeholder="New Category" class="inp mb-0">
+<button onclick="addSetting('categories', 'new-cat')" class="bg-indigo-600 text-white rounded-xl px-6 font-bold hover:bg-indigo-700 transition shadow-lg">+</button>
+</div>
+</div>
+</div>
+
+<div id="sub-brands" class="sub-page">
+<div class="sub-header flex items-center gap-4 mb-6 border-b border-slate-700 pb-4">
+<button onclick="closeSubPage()" class="btn-close-styled">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+    <span>Back</span>
+</button>
+<h2 class="text-2xl font-black tracking-tight">Brands</h2>
+</div>
+<div class="bg-white/5 p-6 rounded-3xl shadow-sm border border-slate-700 max-w-3xl mx-auto">
+<div id="set-brand-list" class="flex flex-wrap gap-2 mb-6"></div>
+<div class="flex gap-2">
+<input id="new-brand" type="text" placeholder="New Brand" class="inp mb-0">
+<button onclick="addSetting('brands', 'new-brand')" class="bg-indigo-600 text-white rounded-xl px-6 font-bold hover:bg-indigo-700 transition shadow-lg">+</button>
+</div>
+</div>
+</div>
+
+<div id="sub-icons" class="sub-page">
+<div class="sub-header flex items-center gap-4 mb-6 border-b border-slate-700 pb-4">
+<button onclick="closeSubPage()" class="btn-close-styled">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+    <span>Back</span>
+</button>
+<h2 class="text-2xl font-black tracking-tight">Manage Icons</h2>
+</div>
+<div class="bg-white/5 p-6 rounded-3xl shadow-sm border border-slate-700 max-w-4xl mx-auto">
+<p class="text-xs text-slate-500 mb-4 font-medium uppercase tracking-wide">Current Icons</p>
+<div id="set-icon-list" class="grid grid-cols-6 gap-4 mb-6"></div>
+
+<div class="bg-white/5 p-6 rounded-2xl border border-slate-700">
+<input id="new-icon-name" type="text" placeholder="Icon Name (e.g., Laptop)" class="inp">
+<textarea id="new-icon-svg" rows="3" placeholder="Paste <svg> code here..." class="inp h-auto font-mono text-xs"></textarea>
+<button onclick="addIconSetting()" class="w-full bg-slate-700 border border-slate-600 text-white rounded-xl py-4 font-bold mt-2 text-sm shadow-lg hover:shadow-xl transition transform active:scale-95">ADD ICON</button>
+</div>
+
+<!-- ICON PRO GENERATOR INSERTED HERE -->
+
+<div class="gen-card">
+<div class="gen-header-text">Generate Icon (Auto)</div>
+<!-- Added onkeyup for debounce -->
+<input type="text" id="genIconName" class="gen-input-box" placeholder="Icon Name (e.g. Camera, Home)" onkeyup="debounceIconSearch()">
+<p class="gen-hint">Try: <b>"camera"</b>, <b>"user"</b>, <b>"settings"</b></p>
+<div id="genIconPreview">
+    <span style="color: #64748b; font-size: 12px;">PREVIEW</span>
+</div>
+<textarea id="genSvgCode" class="gen-code-area" readonly placeholder="SVG code will auto-generate..."></textarea>
+<button class="gen-btn-add" onclick="getPremiumIcon()">Generate SVG</button>
+<button class="gen-btn-add" style="margin-top:10px; background:#10b981; color:#fff;" onclick="copyToMain()">Copy to Add Form</button>
+</div>
+</div>
+</div>
+
+<div id="sub-security" class="sub-page">
+<div class="sub-header flex items-center gap-4 mb-6 border-b border-slate-700 pb-4">
+<button onclick="closeSubPage()" class="btn-close-styled">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+    <span>Back</span>
+</button>
+<h2 class="text-2xl font-black tracking-tight">Security</h2>
+</div>
+<div class="bg-white/5 p-6 rounded-3xl shadow-sm border border-slate-700 max-w-3xl mx-auto">
+<div class="mb-4">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">Current Credentials</label>
+<div class="grid grid-cols-2 gap-3 mb-3">
+<input id="old-e" type="text" placeholder="Old Email" class="inp">
+<input id="old-p" type="password" placeholder="Old Password" class="inp">
+<input id="old-u" type="text" placeholder="Old Username" class="inp">
+<input id="old-pin" type="number" placeholder="Old Pin" class="inp">
+</div>
+</div>
+<hr class="my-6 border-slate-700">
+<div class="mb-4">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">New Credentials</label>
+<div class="grid grid-cols-2 gap-3 mb-3">
+<input id="new-e" type="text" placeholder="New Email" class="inp">
+<input id="new-p" type="text" placeholder="New Password" class="inp">
+<input id="new-u" type="text" placeholder="New Username" class="inp">
+<input id="new-pin" type="number" placeholder="New Pin" class="inp">
+</div>
+</div>
+<button onclick="changeCreds()" class="w-full bg-slate-700 border border-slate-600 text-white font-bold py-4 rounded-xl mt-2 text-sm shadow-xl hover:shadow-2xl transition transform active:scale-95">UPDATE ALL CREDENTIALS</button>
+</div>
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
